@@ -23,13 +23,33 @@ Here's a brief guide on the three basic actions you can do with the asset:
 To subscribe to events, use the following code:
 ```csharp
 EventManager.Subscribe(callback, this);
+```
 
 - **Unsubscribe to Events**
 To unsubscribe from events, use the following code:
 ```csharp
 EventManager.Unsubscribe(callback);
+```
 
 - **Trigger Events**
 To trigger events, use the following code:
 ```csharp
 new OnGameStart().Trigger();
+```
+
+There are a couple of sample events that come with the asset, but you can also create your own custom events by just extending the base class BaseEvent, like this:
+
+```csharp
+public class OnMyEvent : BaseEvent<OnMyEvent> { }
+```
+
+## Support
+
+For any issues, queries, or feedback regarding the product, kindly reach out to us at [kennethdevelops+support@gmail.com](mailto:kennethdevelops+support@gmail.com). Please provide a detailed explanation of the issue, including images, gifs, and/or video, if it can aid in understanding the problem better.
+
+## See Also
+
+    [Unity User Manual - Using the Asset Store](https://docs.unity3d.com/Manual/AssetStore.html)
+    Additional Resources (To be added)
+
+Remember, your feedback is invaluable in improving the product. So, don't hesitate to get in touch with us.
