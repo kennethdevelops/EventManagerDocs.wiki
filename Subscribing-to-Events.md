@@ -125,6 +125,57 @@ And you can optionally add a priority:
 sender.Subscribe<OnMyEvent>(MyEventHandler, this, 0);
 ```
 
+## Advanced Sender Filtering
+
+Sometimes, you might want to filter event triggers based on a more complex criteria than simply who the sender is. In these cases, you can access the sender (stored as a C# object) and cast it to the specific type you're interested in:
+
+```csharp
+private void MyEventHandler(OnMyEvent e)
+{
+    if (e.sender is Enemy)
+    {
+        // Only handle event if it was triggered by an Enemy
+        Enemy enemy = e.sender as Enemy;
+        Debug.Log("Enemy " + enemy.name + " triggered an event!");
+    }
+}
+```
+
+In the example above, the event handler `MyEventHandler` will only process the event if it was triggered by an object of type `Enemy`. This allows for more sophisticated filtering based on the type of object triggering the event.
+
+However, the sender filtering can be extended even further. You can filter by any other attribute of the sender, such as their game object, layer, or any other property that may be necessary. The only requirement is that you need to know the type of the sender to access its fields, methods, etc.
+
+Here are a couple of additional examples:
+
+```csharp
+private void MyEventHandler(OnMyEvent e)
+{
+    if (e.sender is GameObject senderGameObject)
+    {
+        // Only handle event if the sender is in Layer "Enemies"
+        if (senderGameObject.layer == LayerMask.NameToLayer("Enemies"))
+        {
+            Debug.Log("GameObject in the Enemies layer triggered an event!");
+        }
+    }
+}
+
+private void MyEventHandler(OnMyEvent e)
+{
+    if (e.sender is Player senderPlayer)
+    {
+        // Only handle event if the sender has less than 50% health
+        if (senderPlayer.Health < senderPlayer.MaxHealth / 2)
+        {
+            Debug.Log("Player with less than 50% health triggered an event!");
+        }
+    }
+}
+```
+
+The first example shows how you can filter based on the GameObject layer of the sender. In the second example, the sender is a `Player` and the event is only handled if the player's health is below 50%.
+
+
 ## Unsubscribing
 
 After subscribing to events, there may come a time when you no longer want to listen for those events. In that case, you would need to unsubscribe. See the [Unsubscribing](link-to-unsubscribing-page) page for details on how to do this.
