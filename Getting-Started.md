@@ -27,19 +27,22 @@ In this case, the OnItemCollected event contains information about the collected
 
 EventManager operates primarily through three actions: Subscribe, Trigger, and Unsubscribe. Here's a brief guide on how to use them:
 
-- Subscribe to Events: This action allows you to listen for specific events. For example, to subscribe to the OnItemCollected event, use the following code:
+### Subscribe to Events
+This action allows you to listen for specific events. For example, to subscribe to the OnItemCollected event, use the following code:
 
 ```csharp
 EventManager.Subscribe<OnItemCollected>(OnItemCollectedHandler, this);
 ```
 
-- Trigger Events: This action initiates the event, notifying all subscribed listeners. To trigger the OnItemCollected event, use the following code:
+### Trigger Events
+This action initiates the event, notifying all subscribed listeners. To trigger the OnItemCollected event, use the following code:
 
 ```csharp
 new OnItemCollected { collectedItem = item }.Trigger();
 ```
 
-- Unsubscribe from Events: This action removes the listener from specific events. To unsubscribe from the OnItemCollected event, use the following code:
+### Unsubscribe from Events
+This action removes the listener from specific events. To unsubscribe from the OnItemCollected event, use the following code:
 
 ```csharp
 EventManager.Unsubscribe<OnItemCollected>(OnItemCollectedHandler);
