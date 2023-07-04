@@ -23,6 +23,8 @@ public class OnItemCollected : BaseEvent<OnItemCollected>
 
 In this case, the OnItemCollected event contains information about the collected item. We will subscribe to this event in the next section.
 
+You can learn more about creating your own Events [here](https://github.com/kennethdevelops/EventManagerDocs/wiki/Creating-your-own-Events)
+
 ## Basic Actions
 
 EventManager operates primarily through three actions: Subscribe, Trigger, and Unsubscribe. Here's a brief guide on how to use them:
