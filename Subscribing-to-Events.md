@@ -178,4 +178,4 @@ The first example shows how you can filter based on the GameObject layer of the 
 
 ## Unsubscribing
 
-After subscribing to events, there may come a time when you no longer want to listen for those events. In that case, you would need to unsubscribe. See the [Unsubscribing](link-to-unsubscribing-page) page for details on how to do this.
+After subscribing to events, there may come a time when you no longer want to listen for those events. In that case, you would need to unsubscribe. See the [Unsubscribing](https://github.com/kennethdevelops/EventManagerDocs/wiki/Unsubscribing-from-Events) page for details on how to do this.
