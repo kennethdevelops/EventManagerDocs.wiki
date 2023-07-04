@@ -113,9 +113,7 @@ private void UpdateScoreDisplay(OnPointsScored e)
 }
 ```
 
-## Subscribing to a Specific Object
-
-You can also subscribe to events triggered by a specific object:
+You can also do this by calling the Subscribe method from the object itself (using an extension on Plugins.KennethDevelops.Extensions):
 
 ```csharp
 sender.Subscribe<OnMyEvent>(MyEventHandler, this);
