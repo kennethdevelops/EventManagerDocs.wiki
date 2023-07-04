@@ -127,7 +127,7 @@ sender.Subscribe<OnMyEvent>(MyEventHandler, this, 0);
 
 ## Advanced Sender Filtering
 
-Sometimes, you might want to filter event triggers based on a more complex criteria than simply who the sender is. In these cases, you can access the sender (stored as a C# object) and cast it to the specific type you're interested in:
+Sometimes, you might want to filter event triggers based on more complex criteria than simply the sender. In these cases, you can access the sender (stored as a C# object) and cast it to the specific type you're interested in:
 
 ```csharp
 private void MyEventHandler(OnMyEvent e)
@@ -150,7 +150,7 @@ Here are a couple of additional examples:
 ```csharp
 private void MyEventHandler(OnMyEvent e)
 {
-    if (e.sender is GameObject senderGameObject)
+    if (e.TryGetSenderGameObject(out GameObject senderGameObject))
     {
         // Only handle event if the sender is in Layer "Enemies"
         if (senderGameObject.layer == LayerMask.NameToLayer("Enemies"))
@@ -173,7 +173,9 @@ private void MyEventHandler(OnMyEvent e)
 }
 ```
 
-The first example shows how you can filter based on the GameObject layer of the sender. In the second example, the sender is a `Player` and the event is only handled if the player's health is below 50%.
+The first example uses the `TryGetSenderGameObject` method provided by the BaseEvent class. This method attempts to retrieve the GameObject of the sender, whether the sender is a GameObject itself, or a component derived from a GameObject (such as a MonoBehaviour). This makes it easy to filter events based on GameObject properties like its layer.
+
+In the second example, the sender is a `Player` and the event is only handled if the player's health is below 50%.
 
 
 ## Unsubscribing
