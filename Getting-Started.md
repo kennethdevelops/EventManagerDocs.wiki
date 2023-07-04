@@ -1,33 +1,48 @@
-Once you purchase EventManager from the Asset Store, a prompt to download and import the Asset appears, followed by the import dialog. 
+EventManager is a robust tool designed to streamline and enhance communication within your game's logic. Its simplicity, ease of use, and 'plug-and-play' nature make it the perfect solution for managing complex events and interactions.
 
-*Note: Make sure to keep the "KennethDevelops" folder inside the "Assets/Plugins" folder. This is crucial because changing the location can disrupt the functioning of the asset.*
+## Importing EventManager
 
-Post-import, the Unity Editor will take a few seconds to load the asset package. After this, you're set to dive into using EventManager!
+After purchasing EventManager from the Asset Store, you'll be prompted to download and import the Asset. Upon completion of the import, the Unity Editor will load the asset package, and you'll be all set to start using EventManager!
 
-Check the other pages in this wiki to see examples of how to utilize the asset effectively. 
+## Creating Custom Events
 
-Here's a brief guide on the three basic actions you can do with the asset: 
-
-- **Subscribe to Events**
-To subscribe to events, use the following code:
-```csharp
-EventManager.Subscribe(callback, this);
-```
-
-- **Unsubscribe to Events**
-To unsubscribe from events, use the following code:
-```csharp
-EventManager.Unsubscribe(callback);
-```
-
-- **Trigger Events**
-To trigger events, use the following code:
-```csharp
-new OnGameStart().Trigger();
-```
-
-There are a couple of sample events that come with the asset, but you can also create your own custom events by just extending the base class BaseEvent, like this:
+Before diving into subscribing and triggering events, let's create a custom event. EventManager makes this process simple. To create a custom event, extend the base class `BaseEvent`:
 
 ```csharp
 public class OnMyEvent : BaseEvent<OnMyEvent> { }
 ```
+
+For example, if you're working on a game where the player can collect items, you might create an OnItemCollected event:
+
+```csharp
+public class OnItemCollected : BaseEvent<OnItemCollected> 
+{
+    public Item collectedItem;
+}
+```
+
+In this case, the OnItemCollected event contains information about the collected item. We will subscribe to this event in the next section.
+
+## Basic Actions
+
+EventManager operates primarily through three actions: Subscribe, Trigger, and Unsubscribe. Here's a brief guide on how to use them:
+
+- Subscribe to Events: This action allows you to listen for specific events. For example, to subscribe to the OnItemCollected event, use the following code:
+
+```csharp
+EventManager.Subscribe<OnItemCollected>(OnItemCollectedHandler, this);
+```
+
+- Trigger Events: This action initiates the event, notifying all subscribed listeners. To trigger the OnItemCollected event, use the following code:
+
+```csharp
+new OnItemCollected { collectedItem = item }.Trigger();
+```
+
+- Unsubscribe from Events: This action removes the listener from specific events. To unsubscribe from the OnItemCollected event, use the following code:
+
+```csharp
+EventManager.Unsubscribe<OnItemCollected>(OnItemCollectedHandler);
+```
+
+Check out the other pages in this wiki for more examples and detailed instructions on how to use EventManager effectively.
