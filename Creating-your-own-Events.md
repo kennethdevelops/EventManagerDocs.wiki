@@ -26,6 +26,17 @@ public class OnMyEvent : BaseEvent<OnMyEvent>
 
 In this example, we've added fields for integer, float, and string data, but you have the freedom to use any data types you need. An event can include other classes, structs, pointers, and more; it is simply a regular C# class. For example, an OnItemCollected event might carry data about the item's type, its rarity, and the player's position when the item was collected:
 
+
+```csharp
+public class OnItemCollected : BaseEvent<OnItemCollected> {
+    public ItemType itemType;
+    public ItemRarity itemRarity;
+    public Vector3 playerPosition;
+}
+```
+
+In case you prefer not to expose your fields publicly, you can use private fields and access them via properties/getters:
+
 ```csharp
 public class OnMyEvent : BaseEvent<OnMyEvent> {
     private int intValue;
