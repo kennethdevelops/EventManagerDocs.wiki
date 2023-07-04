@@ -31,21 +31,30 @@ EventManager operates primarily through three actions: Subscribe, Trigger, and U
 This action allows you to listen for specific events. For example, to subscribe to the OnItemCollected event, use the following code:
 
 ```csharp
-EventManager.Subscribe<OnItemCollected>(OnItemCollectedHandler, this);
+void Awake()
+{
+    EventManager.Subscribe<OnItemCollected>(OnItemCollectedHandler, this);
+}
 ```
 
 ### Trigger Events
 This action initiates the event, notifying all subscribed listeners. To trigger the OnItemCollected event, use the following code:
 
 ```csharp
-new OnItemCollected { collectedItem = item }.Trigger();
+public void OnTriggerEnter(Collider collider)
+{
+    new OnItemCollected { collectedItem = item }.Trigger();
+}
 ```
 
 ### Unsubscribe from Events
 This action removes the listener from specific events. To unsubscribe from the OnItemCollected event, use the following code:
 
 ```csharp
-EventManager.Unsubscribe<OnItemCollected>(OnItemCollectedHandler);
+void OnDestroy()
+{
+    EventManager.Unsubscribe<OnItemCollected>(OnItemCollectedHandler);
+}
 ```
 
 Check out the other pages in this wiki for more examples and detailed instructions on how to use EventManager effectively.
