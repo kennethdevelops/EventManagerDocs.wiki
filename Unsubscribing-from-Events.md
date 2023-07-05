@@ -1,40 +1,39 @@
-In EventManager, there are two primary methods to unsubscribe from an event. 
+There are a few ways you can unsubscribe from an event with the `EventManager`:
 
 ## Unsubscribing a Specific Callback
 
-The first method allows you to unsubscribe a specific callback associated with an event. This is done using the following line of code:
+If you want to stop a specific callback from being called when an event is triggered, you can unsubscribe that particular callback. For example, if you have a method called `HandleEnemyDefeated` that was subscribed to an `OnEnemyDefeated` event, you can unsubscribe it like so:
 
 ```csharp
-EventManager.Unsubscribe<OnMyEvent>(MyEventHandler);
+EventManager.Unsubscribe<OnEnemyDefeated>(HandleEnemyDefeated);
+Debug.Log($"[EventManager] {nameof(HandleEnemyDefeated)} unsubscribed from {nameof(OnEnemyDefeated)} event.");
 ```
-
-In this example, the `MyEventHandler` callback will no longer be executed when `OnMyEvent` is triggered. 
-
-This is a useful method when you want to stop a specific response to an event, but still want to keep other responses active. For example, in a game, let's imagine that the `OnEnemyDefeated` event is subscribed to by several methods across various scripts, including `UpdateScore`, `PlayVictorySound`, and `SpawnLoot`. If we wish to stop updating the score after an enemy is defeated (perhaps because the game has ended), but still want to play the victory sound and spawn loot, we could use the `Unsubscribe` method to only remove the `UpdateScore` callback.
 
 ## Unsubscribing All Callbacks from a Subscriber
 
-The second method allows you to unsubscribe all callbacks from a specific subscriber from an event. This is done using the following line of code:
+If you want to stop all callbacks from a specific subscriber from being called when an event is triggered, you can unsubscribe the subscriber itself. This will remove all callbacks associated with that subscriber. Here's an example:
 
 ```csharp
-EventManager.Unsubscribe<OnMyEvent>(this);
+EventManager.Unsubscribe(this);
+Debug.Log($"[EventManager] {this.GetType().Name} unsubscribed from all events.");
 ```
 
-In this example, all callbacks subscribed by `this` to the `OnMyEvent` event will no longer be executed when `OnMyEvent` is triggered.
+The `EventManager` will automatically unsubscribe any Unity object that has been destroyed. This helps avoid undesired behaviours and errors. However, it's still good practice to manage your subscriptions and ensure you unsubscribe when appropriate.
 
-This is particularly useful when you want to stop a GameObject from responding to an event altogether. For example, in an RPG game, if a character object has several responses to an `OnLevelUp` event (increasing stats, playing level up animation, etc.) and we want to stop all of them (perhaps because the character has been frozen by a spell), we can use this method to unsubscribe all the character's callbacks from the `OnLevelUp` event.
+## Best Practices for Subscription Management
 
-## Notes
-
-- If you attempt to unsubscribe from an event you never subscribed to, or if you attempt to unsubscribe a callback or a subscriber that doesn't exist, the EventManager will not raise an error but it will log a warning. 
-
-## Real-life Use Case
-
-Consider a scenario in a multiplayer game where players can form teams. When a player joins a team, the player's character script might subscribe to a `OnTeamObjectiveCompleted` event with multiple callbacks, such as `UpdateScore`, `PlayVictoryAnimation`, `DisplayNotification`, etc. However, if the player decides to leave the team, it would be important to unsubscribe all these callbacks to prevent them from executing when the `OnTeamObjectiveCompleted` event is triggered. This can be achieved simply with:
+When working with events, it's generally best to subscribe in the `Start` or `Awake` method and unsubscribe in the `OnDestroy` method. This ensures that your object only listens to events while it's active in the game world. Here's an example:
 
 ```csharp
-EventManager.Unsubscribe<OnTeamObjectiveCompleted>(this);
+private void Start() {
+    EventManager.Subscribe<OnPlayerHealthChanged>(HandlePlayerHealthChange);
+    Debug.Log($"[EventManager] {this.GetType().Name} subscribed to {nameof(OnPlayerHealthChanged)} event.");
+}
+
+private void OnDestroy() {
+    EventManager.Unsubscribe<OnPlayerHealthChanged>(HandlePlayerHealthChange);
+    Debug.Log($"[EventManager] {nameof(HandlePlayerHealthChange)} unsubscribed from {nameof(OnPlayerHealthChanged)} event.");
+}
 ```
 
-This line would ensure that none of the player's character callbacks respond to the `OnTeamObjectiveCompleted` event, avoiding any undesired outcomes.
-
+However, there may be times when an object needs to stop listening to an event before it's destroyed, such as when a player character dies or an enemy is defeated. In these cases, it would be appropriate to unsubscribe in the method handling that logic.
