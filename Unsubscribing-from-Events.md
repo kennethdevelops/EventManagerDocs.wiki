@@ -2,10 +2,10 @@ There are a few ways you can unsubscribe from an event with the `EventManager`:
 
 ## Unsubscribing a Specific Callback
 
-If you want to stop a specific callback from being called when an event is triggered, you can unsubscribe that particular callback. For example, if you have a method called `HandleEnemyDefeated` that was subscribed to an `OnEnemyDefeated` event, you can unsubscribe it like so:
+If you want to stop a specific callback from being called when an event is triggered, you can unsubscribe that particular callback. For example, if you have a method called `HandleEnemyDefeated` that was subscribed to an `EnemyDefeatedHandler` event, you can unsubscribe it like so:
 
 ```csharp
-EventManager.Unsubscribe<OnEnemyDefeated>(HandleEnemyDefeated);
+EventManager.Unsubscribe<OnEnemyDefeated>(EnemyDefeatedHandler);
 ```
 
 ## Unsubscribing All Callbacks from a Subscriber
