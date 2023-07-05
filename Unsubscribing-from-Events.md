@@ -16,7 +16,7 @@ If you want to stop all callbacks from a specific subscriber from being called w
 EventManager.Unsubscribe(this);
 ```
 
-The `EventManager` will automatically unsubscribe any Unity object that has been destroyed. This helps avoid undesired behaviours and errors. However, it's still good practice to manage your subscriptions and ensure you unsubscribe when appropriate.
+The `EventManager` will automatically unsubscribe any Unity object (MonoBehaviours, Components, etc.) that has been destroyed. This helps avoid undesired behaviours and errors. However, it's still good practice to manage your subscriptions and ensure you unsubscribe when appropriate.
 
 ## Best Practices for Subscription Management
 
