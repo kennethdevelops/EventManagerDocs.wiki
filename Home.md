@@ -11,10 +11,5 @@ EventManager addresses one of the biggest challenges in game development, interc
 
 For any issues, queries, or feedback regarding the product, kindly reach out to us at [kennethdevelops+support@gmail.com](mailto:kennethdevelops+support@gmail.com). Please provide a detailed explanation of the issue, including images, gifs, and/or video, if it can aid in understanding the problem better.
 
-## See Also
-
-    [Unity User Manual - Using the Asset Store](https://docs.unity3d.com/Manual/AssetStore.html)
-    Additional Resources (To be added)
-
 Remember, your feedback is invaluable in improving the product. So, don't hesitate to get in touch with us.
 
