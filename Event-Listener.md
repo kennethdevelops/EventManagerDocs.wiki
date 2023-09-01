@@ -34,7 +34,7 @@ Set the callback priority for this `EventListener`. Lower values get called befo
 
 In the Unity Inspector, attach the methods or change the values you wish to be triggered when the event occurs.
 
-(Placeholder for Image 4: Showing UnityEvent attachment)
+![Image](https://github.com/kennethdevelops/EventManagerDocs/assets/114253296/159c2bb1-7c21-4e63-8922-27346542811a)
 
 ## Use Cases
 
