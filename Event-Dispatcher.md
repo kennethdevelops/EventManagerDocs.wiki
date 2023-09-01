@@ -8,9 +8,10 @@ The **EventDispatcher** is not a component by itself but a series of components 
 
 **Note**: Each class derived from `BaseEvent` needs to have the `[Serializable]` attribute, and all its public fields should be serializable for this to work, like this:
 
-`[Serializable]
-    public class OnMatchStarted : BaseEvent<OnMatchStarted> {
-}`
+```csharp
+[Serializable]
+public class OnMatchStarted : BaseEvent<OnMatchStarted> { }
+```
 
 ## How to Generate Event Dispatchers
 
