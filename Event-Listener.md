@@ -44,7 +44,7 @@ Suppose you want to disable a group of enemies and display a "Game Over" UI pane
 
 ### Timed Power-ups
 
-Imagine your game has a power-up that lasts for a limited amount of time. You could use an `EventListener` to listen for a `PowerUpExpiredEvent` and revert the player's stats when the event is triggered.
+Imagine your game has a power-up that lasts for a limited amount of time. You could use an `EventListener` to listen for an `OnPowerUpExpired` event and revert the player's stats when the event is triggered.
 
 ## Unsubscribing from Events
 
