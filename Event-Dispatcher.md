@@ -4,9 +4,13 @@
 
 The **EventDispatcher** is not a component by itself but a series of components generated manually through `Tools/KennethDevelops/Generate Dispatchers Menu`. These components are automatically created for every class derived from `BaseEvent` that you have defined in your project.
 
-![Screenshot or GIF suggestion: Show the Unity menu path to generate the EventDispatcher components](#)
+![Unity menu path to generate the EventDispatcher components](https://github.com/kennethdevelops/EventManagerDocs/assets/114253296/4309cb6a-be84-4aa9-8ef7-2cd792897d32)
 
-**Note**: Each class derived from `BaseEvent` needs to have the `[Serializable]` attribute, and all its public fields should be serializable for this to work.
+**Note**: Each class derived from `BaseEvent` needs to have the `[Serializable]` attribute, and all its public fields should be serializable for this to work, like this:
+
+`[Serializable]
+    public class OnMatchStarted : BaseEvent<OnMatchStarted> {
+}`
 
 ## How to Generate Event Dispatchers
 
