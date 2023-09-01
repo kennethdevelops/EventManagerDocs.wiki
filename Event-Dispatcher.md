@@ -35,31 +35,9 @@ Each `EventDispatcher` has a button called `Dispatch` which becomes enabled only
 
 To programmatically dispatch the event, you can call the `Dispatch()` method from another script.
 
-## On-The-Fly Data Modifications
-
-Modifying the `eventData` during runtime will immediately affect the data that gets sent when the event is dispatched.
-
-![Screenshot or GIF suggestion: Show how changing the eventData in runtime affects the dispatched event](#)
-
-## Priority System
-
-The `EventDispatcher` priority system is inherited from the Event Manager. For more details, [refer to the Event Manager documentation](link-to-event-manager-docs).
-
-## Use Cases
-
-### Use Case 1: Game Over Sequence
-You could have an `EventDispatcher` for `OnGameOver` that triggers a sequence of events, like displaying the Game Over screen, stopping the game time, etc.
-
-![Screenshot or GIF suggestion: Show an example of using EventDispatcher in a Game Over sequence](#)
-
-### Use Case 2: Level Up Notifications
-An `EventDispatcher` for `OnLevelUp` could be used to trigger UI notifications, play sound effects, and more.
-
-![Screenshot or GIF suggestion: Show an example of using EventDispatcher in a Level Up notification](#)
-
 ## Further Reading
 
-For more advanced scenarios where you might want to execute methods conditionally based on various triggers, consider using [`DevUtils' ExecuteOn`](link-to-DevUtils-ExecuteOn-doc).
+For more advanced scenarios where you might want to execute methods conditionally based on various triggers, consider using [`DevUtils' ExecuteOn`](https://github.com/kennethdevelops/DevUtilsDocs/wiki/ExecuteOn).
 
 ## Reminder
 
