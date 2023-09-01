@@ -19,19 +19,19 @@ public class OnMatchStarted : BaseEvent<OnMatchStarted> { }
 2. Click on the `Generate Dispatchers` button.
 3. Unity will create an `EventDispatcher` for each `BaseEvent` derived class in your project.
 
-![Screenshot or GIF suggestion: Show the actual process of generating EventDispatchers, clicking the button and then showing generated components in Unity](#)
+![image](https://github.com/kennethdevelops/EventManagerDocs/assets/114253296/312b07b1-6f9f-4df1-b6c1-1225d8d60dfc)
 
 ## eventData Field
 
-Each generated `EventDispatcher` component will have a public field called `eventData`. This field contains all the data for the event and can be edited through the Unity Inspector. The data must be serializable by Unity, including but not limited to types like `string`, `int`, `float`, `bool`, `Vector3`, `Quaternion`, etc.
+Each generated `EventDispatcher` component will have a public field called `eventData`. This field contains all the data for the event and can be edited through the Unity Inspector. The data must be serializable by Unity, including but not limited to types like `string`, `int`, `float`, `bool`, `Vector3`, `Quaternion`, etc. Custom classes with the [Serializable] attribute can be used as well.
 
-![Screenshot or GIF suggestion: Show how eventData can be modified in the Inspector](#)
+![image](https://github.com/kennethdevelops/EventManagerDocs/assets/114253296/0352a2c7-0e85-40c2-bc8b-a42b5c34d92a)
 
 ## Dispatch Method
 
 Each `EventDispatcher` has a button called `Dispatch` which becomes enabled only in play mode. Clicking this button will manually trigger the event with the current `eventData`. This is particularly useful for debugging purposes. 
 
-![Screenshot or GIF suggestion: Show a clip of manually triggering an event using the 'Dispatch' button](#)
+![Dispatch button](https://github.com/kennethdevelops/EventManagerDocs/assets/114253296/464f40b2-dd43-4643-8dcf-18e53080066e)
 
 To programmatically dispatch the event, you can call the `Dispatch()` method from another script.
 
