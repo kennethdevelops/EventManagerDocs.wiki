@@ -45,7 +45,7 @@ This action initiates the event, notifying all subscribed listeners. To trigger 
 ```csharp
 public void OnTriggerEnter(Collider collider)
 {
-    new OnItemCollected { collectedItem = item }.Trigger();
+    new OnItemCollected { collectedItem = item }.Trigger(this);
 }
 ```
 
