@@ -72,6 +72,14 @@ EventManager.Subscribe<OnEnemyDied>(HandleSpecificEnemyDeath, this, specificEnem
 
 ...
 
+You can also use the extension to directly subscribe from the sender:
+
+```csharp
+// This will only react to 'OnEnemyDied' events triggered by 'specificEnemy'
+specificEnemy.Subscribe<OnEnemyDied>(HandleSpecificEnemyDeath, this);
+
+...
+
 private void HandleSpecificEnemyDeath(OnEnemyDied e)
 {
     // Special action for this enemy's death
